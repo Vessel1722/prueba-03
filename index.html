@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vessel Games | Catálogo Oficial Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8a2be2; 
+            --bg-color: #07070a;
+            --card-bg: #12121a;
+            --text-light: #ffffff;
+            --text-dim: #a0a0b0;
+            --accent: #00ffcc; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-light); overflow-x: hidden; }
+
+        /* --- NAVEGACIÓN --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(7, 7, 10, 0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        /* Animación Premium del Logo */
+        @keyframes neonPulse {
+            0% { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px #d4a5ff; transform: scale(1); }
+            50% { text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px #d4a5ff; transform: scale(1.05); }
+            100% { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px #d4a5ff; transform: scale(1); }
+        }
+        .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: 2px; display: flex; align-items: center; gap: 6px; }
+        .logo span { 
+            color: #d4a5ff;
+            animation: neonPulse 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .menu { display: flex; gap: 15px; }
+        .menu a { color: var(--text-light); text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; transition: color 0.3s; }
+        .menu a:hover { color: var(--primary); }
+
+        /* --- PORTADA HERO --- */
+        .hero {
+            background-image: 
+                radial-gradient(circle at center, rgba(7,7,10,0.2) 0%, rgba(7,7,10,1) 80%),
+                url('https://i.imgur.com/VjjdVsd.jpg'); 
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed; 
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+        .hero-content { max-width: 650px; z-index: 2; margin-top: 60px; }
+        .badge { background: rgba(138, 43, 226, 0.2); color: #d4a5ff; padding: 6px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 20px; border: 1px solid var(--primary); }
+        .hero h1 { font-size: 3.8rem; font-weight: 900; line-height: 1.05; margin-bottom: 25px; text-transform: uppercase; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .hero h1 span { color: var(--primary); }
+        .hero p { color: var(--text-dim); font-size: 1.15rem; margin-bottom: 35px; line-height: 1.6; max-width: 500px; }
+        .btn { background-color: var(--primary); color: white; padding: 15px 35px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.3s; display: inline-block; box-shadow: 0 5px 20px rgba(138, 43, 226, 0.4); text-transform: uppercase; letter-spacing: 1px; }
+        .btn:hover { background-color: #9d4edd; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6); }
+
+        /* --- MINI CARRUSEL --- */
+        .mini-carousel-container { margin-top: 50px; width: 100%; overflow: hidden; position: relative; }
+        .mini-carousel-track { display: flex; gap: 15px; width: max-content; animation: scrollMini 30s linear infinite; }
+        .mini-card { background: rgba(18, 18, 26, 0.8); border: 1px solid rgba(138, 43, 226, 0.3); border-radius: 30px; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; color: #fff; white-space: nowrap; backdrop-filter: blur(5px); }
+        .mini-card span.c-accent { color: var(--accent); }
+        .mini-card span.c-primary { color: #d4a5ff; }
+        @keyframes scrollMini { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        .section-title { text-align: center; margin: 80px 0 40px 0; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; position: relative; padding-top: 40px; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background-color: var(--primary); margin: 15px auto 0 auto; border-radius: 2px; }
+        .gaming-title { color: var(--accent); }
+        .gaming-title::after { background-color: var(--accent); }
+
+        .services-section { padding: 0 5% 40px 5%; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; max-width: 1400px; margin: 0 auto; align-items: start; }
+        
+        /* EFECTOS DE TARJETAS */
+        .service-card { 
+            background-color: var(--card-bg); 
+            border-radius: 18px; 
+            overflow: hidden; 
+            text-decoration: none; 
+            color: white; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid rgba(255,255,255,0.03); 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            height: 100%;
+        }
+        
+        .service-card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.4); 
+            border-color: var(--primary); 
+        }
+        .service-card:active {
+            transform: scale(0.96);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.6);
+            border-color: #d4a5ff;
+        }
+
+        .gaming-card:hover { box-shadow: 0 15px 35px rgba(0, 255, 204, 0.3); border-color: var(--accent); }
+        .gaming-card:active { box-shadow: 0 5px 15px rgba(0, 255, 204, 0.5); border-color: #ffffff; }
+
+        .img-container { position: relative; width: 100%; height: 190px; background-color: #1a1a26; overflow: hidden; flex-shrink: 0; }
+        .service-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: opacity 0.3s, transform 0.5s ease; }
+        .service-card:hover .service-img { opacity: 1; transform: scale(1.08); }
+
+        .service-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .service-info h3 { font-size: 1.2rem; margin-bottom: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .options-list { list-style: none; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px; line-height: 1.7; flex-grow: 1; }
+        .options-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.05); padding: 5px 0; }
+        .options-list li span:last-child { color: #fff; font-weight: 700; }
+
+        .price-container { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .price-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; }
+        .price { font-weight: 900; color: #ffffff; font-size: 1.5rem; }
+        .gaming-card .price { color: var(--accent); }
+
+        /* --- RECOMENDACIONES --- */
+        #recomendaciones { background: linear-gradient(180deg, #07070a 0%, #0c0c12 100%); padding: 80px 5%; margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .review-form { max-width: 600px; margin: 0 auto 60px auto; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--primary); box-shadow: 0 10px 40px rgba(138, 43, 226, 0.2); }
+        .review-form h3 { margin-bottom: 25px; text-align: center; font-weight: 900; font-size: 1.5rem; text-transform: uppercase; }
+        .review-form input, .review-form textarea { width: 100%; padding: 15px; margin-bottom: 18px; border-radius: 10px; border: 1px solid #2d2d3d; background: #07070a; color: white; font-size: 0.95rem; }
+        .review-form textarea { resize: none; }
+        .star-rating { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; font-size: 2.2rem; cursor: pointer; }
+        .star-rating span { color: #2d2d3d; transition: 0.2s; }
+        .star-rating span:hover, .star-rating span.active { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        .btn-post { width: 100%; padding: 18px; background: var(--primary); color: white; border: none; border-radius: 35px; font-weight: 700; cursor: pointer; font-size: 1rem; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-post:hover { background: #9d4edd; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4); }
+        
+        .testimonials-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+        .testimonial-card { background: var(--card-bg); padding: 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); text-align: center; transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .stars-display { color: #ffd700; font-size: 1.3rem; margin-bottom: 18px; letter-spacing: 3px; }
+        .testimonial-card p { color: var(--text-dim); font-style: italic; margin-bottom: 20px; line-height: 1.7; font-size: 0.95rem; }
+        .customer-name { font-weight: 700; color: var(--text-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        footer { text-align: center; padding: 50px; color: var(--text-dim); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); background-color: #050508; }
+        footer p { margin-bottom: 10px; }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .hero-content { max-width: 550px; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .hero { background-attachment: scroll; } 
+            nav { padding: 15px 20px; }
+            .menu { display: none; } 
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .img-container { height: 140px; }
+            .service-info { padding: 15px; }
+            .service-info h3 { font-size: 1rem; }
+            .options-list li { font-size: 0.75rem; padding: 3px 0; }
+            .price { font-size: 1.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .logo { font-size: 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-content { padding-top: 40px; }
+            .hero h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .img-container { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">VESSEL<span>GAMES</span></div>
+        <div class="menu">
+            <a href="#perfiles">Streaming</a>
+            <a href="#cuentas">Cuentas</a>
+            <a href="#gaming">Gaming</a>
+            <a href="#edicion">Software</a>
+            <a href="#recomendaciones">Reseñas</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="badge">VESSEL GAMES OFICIAL</div>
+            <h1>TU MUNDO DE <span>ENTRETENIMIENTO</span></h1>
+            <p>Consigue tus perfiles de streaming, licencias y monedas de juego al costo más bajo y con entrega inmediata.</p>
+            <a href="#gaming" class="btn">🛒 Ver Catálogo</a>
+
+            <div class="mini-carousel-container">
+                <div class="mini-carousel-track">
+                    <div class="mini-card">🎬 Netflix <span class="c-primary">$90</span></div>
+                    <div class="mini-card">🎮 Xbox Game Pass <span class="c-accent">$290</span></div>
+                    <div class="mini-card">💎 Diamantes Free Fire <span class="c-accent">Desde $195</span></div>
+                    <div class="mini-card">🍿 MAX <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🔫 Codpoints <span class="c-accent">Desde $200</span></div>
+                    <div class="mini-card">📺 Prime Video <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🎨 Canva Pro <span class="c-primary">$60</span></div>
+                    <div class="mini-card">📺 Disney+ <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🎬 Netflix <span class="c-primary">$90</span></div>
+                    <div class="mini-card">🎮 Xbox Game Pass <span class="c-accent">$290</span></div>
+                    <div class="mini-card">💎 Diamantes Free Fire <span class="c-accent">Desde $195</span></div>
+                    <div class="mini-card">🍿 MAX <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🔫 Codpoints <span class="c-accent">Desde $200</span></div>
+                    <div class="mini-card">📺 Prime Video <span class="c-primary">$50</span></div>
+                    <div class="mini-card">🎨 Canva Pro <span class="c-primary">$60</span></div>
+                    <div class="mini-card">📺 Disney+ <span class="c-primary">$50</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="gaming" class="section-title gaming-title">Gaming & Monedas</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20gustaría%20cotizar%20diamantes%20de%20Free%20Fire%20por%20ID" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1599839619722-39751411ea63?w=800&q=80" alt="Free Fire Diamantes" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Diamantes Free Fire</h3>
+                    <ul class="options-list">
+                        <li><span>1,085 Diamantes</span> <span>$195</span></li>
+                        <li><span>2,315 Diamantes</span> <span>$395</span></li>
+                        <li><span>3,080 Diamantes</span> <span>$525</span></li>
+                        <li><span>3,564 Diamantes</span> <span>$600</span></li>
+                        <li><span>4,136 Diamantes</span> <span>$685</span></li>
+                        <li><span>4,796 Diamantes</span> <span>$750</span></li>
+                        <li><span>5,137 Diamantes</span> <span>$865</span></li>
+                        <li><span>5,368 Diamantes</span> <span>$885</span></li>
+                        <li><span>12,320 Diamantes</span> <span>$1,665</span></li>
+                    </ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$195 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20comprar%20Codpoints" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?w=800&q=80" alt="Codpoints" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Codpoints</h3>
+                    <ul class="options-list">
+                        <li><span>2,400 CP</span> <span>$200</span></li>
+                        <li><span>4,800 CP</span> <span>$395</span></li>
+                        <li><span>7,200 CP</span> <span>$590</span></li>
+                        <li><span>9,600 CP</span> <span>$785</span></li>
+                        <li><span>12,000 CP</span> <span>$975</span></li>
+                    </ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$200 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20gustaría%20cotizar%20un%20juego%20de%20Xbox" class="service-card gaming-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=800&q=80" alt="Xbox Juegos" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Juegos de Xbox</h3>
+                    <ul class="options-list">
+                        <li><span>Game Pass Ultimate (1 Mes)</span> <span>$290</span></li>
+                        <li><span>Cualquier título digital</span> <span>Cotizar</span></li>
+                    </ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$290 MXN</div></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <h2 id="perfiles" class="section-title">Pases por Perfil (Streaming)</h2>
+    <div class="services-section">
+        <div class="services-grid">
+            
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Netflix" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=800&q=80" alt="Netflix" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Netflix</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$90</span></li><li><span>2 Meses</span> <span>$170</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$90 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Prime%20Video" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1586899028174-e7098604235b?w=800&q=80" alt="Prime Video" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Prime Video</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>2 Meses</span> <span>$80</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Max" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&q=80" alt="MAX" class="service-img"></div>
+                <div class="service-info">
+                    <h3>MAX</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$125</span></li><li><span>6 Meses</span> <span>$240</span></li><li><span>12 Meses</span> <span>$450</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20un%20perfil%20de%20Disney" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?w=800&q=80" alt="Disney" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Disney+</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$50</span></li><li><span>3 Meses</span> <span>$135</span></li><li><span>6 Meses</span> <span>$260</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$50 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Crunchyroll%20Perfil" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&q=80" alt="Crunchyroll Fijo" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Crunchyroll Fijo</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$60</span></li><li><span>3 Meses</span> <span>$150</span></li><li><span>6 Meses</span> <span>$275</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$60 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Crunchyroll%20Renovable" class="service-card">
+                <div class="img-container"><img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=800&q=80" alt="Crunchyroll Renovable" class="service-img"></div>
+                <div class="service-info">
+                    <h3>Crunchyroll Renovable</h3>
+                    <ul class="options-list"><li><span>1 Mes</span> <span>$75</span></li><li><span>3 Meses</span> <span>$170</span></li><li><span>6 Meses</span> <span>$315</span></li><li><span>12 Meses</span> <span>$590</span></li></ul>
+                    <div class="price-container"><span class="price-label">Desde</span><div class="price">$75 MXN</div></div>
+                </div>
+            </a>
+
+            <a href="https://wa.me/526611078412?text=Hola,%20me%20interesa%20Viki%20Rakuten%20Perfil" class="service-card">
+                <div class="img-container"><img src="https
